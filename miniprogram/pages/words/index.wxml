@@ -1,0 +1,122 @@
+<navigation-bar title="词库" back="{{false}}" />
+
+<view class="page-container">
+  <!-- 搜索 -->
+  <input
+    class="search-input"
+    placeholder="搜索德语或中文..."
+    value="{{searchText}}"
+    bindinput="onSearchInput"
+    confirm-type="search"
+  />
+
+  <!-- 级别筛选 -->
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-list">
+      <view
+        wx:for="{{levels}}"
+        wx:key="*this"
+        class="filter-pill {{levelFilter === item ? 'filter-active' : 'filter-default'}}"
+        bindtap="onLevelSelect"
+        data-level="{{item}}"
+      >
+        {{item === 'all' ? '全部' : item}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 词性筛选 -->
+  <scroll-view scroll-x class="filter-scroll">
+    <view class="filter-list">
+      <view
+        wx:for="{{wordTypes}}"
+        wx:key="*this"
+        class="filter-pill {{typeFilter === item ? 'filter-active' : 'filter-default'}}"
+        bindtap="onTypeSelect"
+        data-type="{{item}}"
+      >
+        {{item === 'all' ? '全部词性' : wordTypeLabels[item]}}
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 统计 -->
+  <view class="counts-row">
+    <text class="counts-total">共 {{filteredWords.length}} 个词汇</text>
+    <view class="counts-dots">
+      <view class="dot-item">
+        <view class="dot dot-green" />
+        <text class="dot-text">{{counts.learned}}</text>
+      </view>
+      <view class="dot-item">
+        <view class="dot dot-yellow" />
+        <text class="dot-text">{{counts.review}}</text>
+      </view>
+      <view class="dot-item">
+        <view class="dot dot-gray" />
+        <text class="dot-text">{{counts.new}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 词汇列表 -->
+  <view class="word-list">
+    <view
+      wx:for="{{filteredWords}}"
+      wx:key="id"
+      class="word-card"
+      bindtap="toggleExpand"
+      data-id="{{item.id}}"
+    >
+      <!-- 折叠态 -->
+      <view class="word-row">
+        <view class="word-left">
+          <view class="status-dot {{expandedId === item.id ? '' : ''}}" />
+          <block wx:if="{{item.article}}">
+            <view class="article-tag article-{{item.article}}">{{item.article}}</view>
+          </block>
+          <text class="word-german">{{item.german}}</text>
+          <block wx:if="{{item.plural && item.plural !== '-'}}">
+            <text class="word-plural">({{item.plural}})</text>
+          </block>
+        </view>
+        <view class="word-right">
+          <text class="word-chinese">{{item.chinese}}</text>
+          <text class="expand-arrow {{expandedId === item.id ? 'arrow-up' : ''}}">▼</text>
+        </view>
+      </view>
+
+      <!-- 展开态 -->
+      <block wx:if="{{expandedId === item.id}}">
+        <view class="word-detail">
+          <view class="detail-tags">
+            <view class="detail-tag tag-type">{{wordTypeLabels[item.wordType]}}</view>
+            <view class="detail-tag tag-level">{{item.level}}</view>
+          </view>
+          <block wx:if="{{item.example}}">
+            <view class="example-box">
+              <text class="example-text">"{{item.example}}"</text>
+              <block wx:if="{{item.exampleTranslation}}">
+                <text class="example-translation">{{item.exampleTranslation}}</text>
+              </block>
+            </view>
+          </block>
+          <!-- 分享这个词 -->
+          <share-card
+            mode="word"
+            word="{{item}}"
+            streak="{{streak}}"
+            totalLearned="{{totalLearned}}"
+            totalWords="{{totalWords}}"
+          />
+        </view>
+      </block>
+    </view>
+
+    <block wx:if="{{filteredWords.length === 0}}">
+      <view class="empty-state">
+        <text class="empty-text">没有找到匹配的词汇</text>
+      </view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,13 @@
+<scroll-view scroll-x class="level-scroll">
+  <view class="level-list">
+    <view
+      wx:for="{{levels}}"
+      wx:key="*this"
+      class="level-pill {{selected === item ? 'level-active' : 'level-default'}}"
+      bindtap="onSelect"
+      data-level="{{item}}"
+    >
+      {{item === 'all' ? '全部' : item}}
+    </view>
+  </view>
+</scroll-view>

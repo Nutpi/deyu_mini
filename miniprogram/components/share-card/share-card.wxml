@@ -1,0 +1,10 @@
+<view class="share-card">
+  <canvas
+    type="2d"
+    id="shareCanvas"
+    class="share-canvas"
+  ></canvas>
+  <view class="share-btn" bindtap="onShare">
+    <text class="share-btn-text">{{exporting ? '生成中...' : (mode === 'word' ? '📤 分享这个词' : '📤 分享打卡')}}</text>
+  </view>
+</view>

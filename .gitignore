@@ -1,0 +1,6 @@
+node_modules/
+web_deyu/
+.claude/
+*.DS_Store
+*.png
+!miniprogram/images/*.png

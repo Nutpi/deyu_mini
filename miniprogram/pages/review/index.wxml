@@ -1,0 +1,54 @@
+<navigation-bar title="复习" back="{{false}}" />
+
+<view class="page-container">
+  <!-- 加载中 -->
+  <block wx:if="{{loading}}">
+    <view class="state-container">
+      <text class="state-text">加载中...</text>
+    </view>
+  </block>
+
+  <!-- 暂无待复习 -->
+  <block wx:elif="{{noDue}}">
+    <view class="state-container">
+      <text class="state-emoji">😊</text>
+      <text class="state-title">暂无待复习单词</text>
+      <text class="state-desc">所有单词都在记忆周期内，休息一下吧</text>
+      <view class="btn btn-blue" bindtap="goHome">返回首页</view>
+    </view>
+  </block>
+
+  <!-- 复习完成 -->
+  <block wx:elif="{{finished}}">
+    <view class="state-container">
+      <text class="state-emoji">🎉</text>
+      <text class="state-title">复习完成!</text>
+      <text class="state-desc">复习了 {{reviewed}} 个词，正确率 {{accuracy}}%</text>
+      <view class="state-actions">
+        <view class="btn btn-purple" bindtap="retry">再复习一轮</view>
+        <view class="btn btn-gray" bindtap="goHome">返回首页</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 复习中 -->
+  <block wx:else>
+    <!-- 进度 -->
+    <view class="progress-header">
+      <text class="progress-title">复习</text>
+      <text class="progress-count">{{currentIndex + 1}} / {{dueWords.length}}</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{((currentIndex + 1) / dueWords.length) * 100}}%"></view>
+    </view>
+
+    <!-- 统计 -->
+    <view class="stats-row">
+      <text class="stat-correct">正确: {{correct}}</text>
+      <text class="stat-wrong">错误: {{reviewed - correct}}</text>
+    </view>
+
+    <!-- 词卡 -->
+    <flash-card wx:if="{{currentWord}}" word="{{currentWord}}" bind:grade="onGrade" />
+  </block>
+</view>

@@ -1,0 +1,81 @@
+<view class="flash-card">
+  <!-- 卡片 -->
+  <view class="card-container">
+    <view class="card-inner {{flipped ? 'flipped' : ''}}">
+      <!-- 正面 - 德语 -->
+      <view class="card-face card-front" bindtap="onTapCard">
+        <block wx:if="{{word.article}}">
+          <view class="article-badge article-{{word.article}}">
+            {{word.article}}
+          </view>
+        </block>
+        <text class="german-text">{{word.german}}</text>
+        <block wx:if="{{word.plural && word.plural !== '-'}}">
+          <text class="plural-text">复数: {{word.plural}}</text>
+        </block>
+        <view class="speak-btn" catchtap="onSpeak">
+          <text class="speak-icon">🔊</text>
+        </view>
+        <view class="word-type-badge">
+          {{word.wordType}}
+        </view>
+      </view>
+
+      <!-- 背面 - 中文 -->
+      <view class="card-face card-back">
+        <text class="chinese-text">{{word.chinese}}</text>
+        <view class="back-info">
+          <block wx:if="{{word.article}}">
+            <text class="article-mini article-{{word.article}}">
+              {{word.article}}
+            </text>
+          </block>
+          <text class="back-german">{{word.german}}</text>
+          <block wx:if="{{word.plural && word.plural !== '-'}}">
+            <text class="back-plural">/ {{word.plural}}</text>
+          </block>
+          <view class="speak-btn-small" catchtap="onSpeak">
+            <text class="speak-icon-small">🔊</text>
+          </view>
+        </view>
+        <block wx:if="{{word.example}}">
+          <view class="example-box">
+            <view class="example-row">
+              <text class="example-text">"{{word.example}}"</text>
+              <view class="speak-btn-tiny" catchtap="onSpeak">
+                <text class="speak-icon-tiny">🔊</text>
+              </view>
+            </view>
+            <block wx:if="{{word.exampleTranslation}}">
+              <text class="example-translation">{{word.exampleTranslation}}</text>
+            </block>
+          </view>
+        </block>
+        <view class="level-badge">
+          {{word.level}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <block wx:if="{{showActions && !flipped}}">
+    <view class="action-grid">
+      <view class="btn btn-know" bindtap="onKnow">认识</view>
+      <view class="btn btn-dont-know" bindtap="onDontKnow">不认识</view>
+    </view>
+  </block>
+
+  <block wx:if="{{showActions && flipped}}">
+    <view class="action-grid">
+      <view class="btn btn-remembered" bindtap="onRemembered">记住了</view>
+      <view class="btn btn-still-dont" bindtap="onStillDontKnow">还是不会</view>
+    </view>
+  </block>
+
+  <block wx:if="{{!showActions && !flipped}}">
+    <view class="action-center">
+      <view class="btn btn-show-answer" bindtap="onShowAnswer">显示答案</view>
+    </view>
+  </block>
+</view>

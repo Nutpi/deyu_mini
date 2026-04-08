@@ -1,0 +1,255 @@
+.flash-card {
+  width: 100%;
+}
+
+.card-container {
+  width: 100%;
+  min-height: 560rpx;
+  perspective: 2000rpx;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 560rpx;
+  transition: transform 0.5s ease;
+  transform-style: preserve-3d;
+}
+
+.card-inner.flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  width: 100%;
+  min-height: 560rpx;
+  border-radius: 32rpx;
+  padding: 64rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  backface-visibility: hidden;
+}
+
+.card-front {
+  background: #ffffff;
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.08);
+  border: 2rpx solid #f3f4f6;
+}
+
+.card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: linear-gradient(135deg, #eff6ff, #e0e7ff);
+  box-shadow: 0 20rpx 60rpx rgba(0, 0, 0, 0.08);
+  border: 2rpx solid #dbeafe;
+  transform: rotateY(180deg);
+}
+
+// 冠词徽章
+.article-badge {
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  margin-bottom: 24rpx;
+}
+
+.article-der {
+  color: #2563eb;
+  background: #eff6ff;
+}
+
+.article-die {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.article-das {
+  color: #16a34a;
+  background: #f0fdf4;
+}
+
+.german-text {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 12rpx;
+}
+
+.plural-text {
+  font-size: 26rpx;
+  color: #6b7280;
+}
+
+.speak-btn {
+  margin-top: 20rpx;
+  padding: 12rpx;
+  border-radius: 50%;
+}
+
+.speak-icon {
+  font-size: 36rpx;
+}
+
+.word-type-badge {
+  margin-top: 20rpx;
+  padding: 6rpx 16rpx;
+  background: #f3f4f6;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #6b7280;
+}
+
+// 背面样式
+.chinese-text {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: #111827;
+  margin-bottom: 20rpx;
+}
+
+.back-info {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.article-mini {
+  padding: 4rpx 12rpx;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+}
+
+.back-german {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #374151;
+}
+
+.back-plural {
+  font-size: 26rpx;
+  color: #9ca3af;
+}
+
+.speak-btn-small {
+  padding: 8rpx;
+}
+
+.speak-icon-small {
+  font-size: 28rpx;
+}
+
+.example-box {
+  margin-top: 28rpx;
+  padding: 20rpx;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 16rpx;
+  width: 100%;
+}
+
+.example-row {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.example-text {
+  font-size: 26rpx;
+  color: #374151;
+  font-style: italic;
+  flex: 1;
+}
+
+.speak-btn-tiny {
+  padding: 6rpx;
+}
+
+.speak-icon-tiny {
+  font-size: 24rpx;
+}
+
+.example-translation {
+  font-size: 22rpx;
+  color: #6b7280;
+  margin-top: 8rpx;
+  display: block;
+}
+
+.level-badge {
+  margin-top: 20rpx;
+  padding: 6rpx 16rpx;
+  background: #dbeafe;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #2563eb;
+}
+
+// 操作按钮
+.action-grid {
+  margin-top: 40rpx;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20rpx;
+}
+
+.btn {
+  padding: 24rpx 0;
+  border-radius: 24rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.btn-know {
+  background: #22c55e;
+}
+
+.btn-know:active {
+  background: #16a34a;
+}
+
+.btn-dont-know {
+  background: #ef4444;
+}
+
+.btn-dont-know:active {
+  background: #dc2626;
+}
+
+.btn-remembered {
+  background: #22c55e;
+}
+
+.btn-remembered:active {
+  background: #16a34a;
+}
+
+.btn-still-dont {
+  background: #ef4444;
+}
+
+.btn-still-dont:active {
+  background: #dc2626;
+}
+
+.action-center {
+  margin-top: 40rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.btn-show-answer {
+  background: #3b82f6;
+  padding: 24rpx 64rpx;
+}
+
+.btn-show-answer:active {
+  background: #2563eb;
+}

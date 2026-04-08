@@ -1,0 +1,74 @@
+<navigation-bar title="德语学习" back="{{false}}" />
+
+<view class="page-container">
+  <!-- 副标题 -->
+  <view class="subtitle">
+    <text class="subtitle-text">Deutsch Lernen</text>
+  </view>
+
+  <!-- Streak 和进度 -->
+  <streak-board
+    streak="{{streak}}"
+    todayNew="{{todayNew}}"
+    todayReview="{{todayReview}}"
+    todayGoal="{{todayGoal}}"
+  />
+
+  <!-- 快速操作 -->
+  <view class="quick-actions">
+    <view class="action-card action-blue" bindtap="goToLearn">
+      <view class="action-info">
+        <text class="action-title">学习新词</text>
+        <text class="action-desc">还有 {{unlearnedCount}} 个待学习</text>
+      </view>
+      <text class="action-icon">📖</text>
+    </view>
+
+    <view class="action-card {{dueCount > 0 ? 'action-purple' : 'action-gray'}}" bindtap="goToReview">
+      <view class="action-info">
+        <text class="action-title">复习</text>
+        <text class="action-desc">{{dueCount > 0 ? dueCount + ' 个待复习' : '暂无待复习单词'}}</text>
+      </view>
+      <text class="action-icon">🔄</text>
+    </view>
+
+    <view class="action-card action-white" bindtap="goToWords">
+      <view class="action-info">
+        <text class="action-title action-title-dark">词库</text>
+        <text class="action-desc action-desc-dark">共 {{totalWords}} 个词汇</text>
+      </view>
+      <text class="action-icon">📚</text>
+    </view>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="overview-card">
+    <text class="overview-title">学习概览</text>
+    <view class="overview-grid">
+      <view class="overview-item">
+        <text class="overview-value">{{totalLearned}}</text>
+        <text class="overview-label">已学习</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-value">{{completionRate}}%</text>
+        <text class="overview-label">完成率</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-value">{{streak}}</text>
+        <text class="overview-label">连续天数</text>
+      </view>
+    </view>
+
+    <!-- 分享打卡 -->
+    <view class="share-section">
+      <share-card
+        mode="checkin"
+        streak="{{streak}}"
+        todayNew="{{todayNew}}"
+        todayReview="{{todayReview}}"
+        totalLearned="{{totalLearned}}"
+        totalWords="{{totalWords}}"
+      />
+    </view>
+  </view>
+</view>

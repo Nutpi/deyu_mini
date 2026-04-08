@@ -1,0 +1,32 @@
+<view class="streak-board">
+  <!-- Streak -->
+  <view class="streak-section">
+    <view class="streak-circle">
+      <text class="streak-emoji">🔥</text>
+    </view>
+    <text class="streak-number">{{streak}}</text>
+    <text class="streak-label">天连续学习</text>
+  </view>
+
+  <!-- 今日进度 -->
+  <view class="progress-section">
+    <view class="progress-header">
+      <text class="progress-label">今日目标</text>
+      <text class="progress-value">{{todayTotal}} / {{todayGoal}}</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{progress}}%"></view>
+    </view>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-card stat-green">
+      <text class="stat-number stat-green-text">{{todayNew}}</text>
+      <text class="stat-desc stat-green-desc">新学</text>
+    </view>
+    <view class="stat-card stat-purple">
+      <text class="stat-number stat-purple-text">{{todayReview}}</text>
+      <text class="stat-desc stat-purple-desc">复习</text>
+    </view>
+  </view>
+</view>

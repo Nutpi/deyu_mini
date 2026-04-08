@@ -1,0 +1,56 @@
+<navigation-bar title="学习新词" back="{{false}}" />
+
+<view class="page-container">
+  <!-- 级别选择 -->
+  <level-selector selected="{{selectedLevel}}" bind:select="onLevelSelect" />
+
+  <!-- 加载中 -->
+  <block wx:if="{{loading}}">
+    <view class="state-container">
+      <text class="state-text">加载中...</text>
+    </view>
+  </block>
+
+  <!-- 全部学完 -->
+  <block wx:elif="{{allLearned}}">
+    <view class="state-container">
+      <text class="state-emoji">🎉</text>
+      <text class="state-title">{{selectedLevel === 'all' ? '所有词汇已学习!' : selectedLevel + ' 词汇已学习!'}}</text>
+      <text class="state-desc">{{selectedLevel === 'all' ? '去复习页面巩固记忆吧' : '换个级别继续学习，或去复习页面巩固记忆'}}</text>
+      <view class="state-actions">
+        <block wx:if="{{selectedLevel !== 'all'}}">
+          <view class="btn btn-blue" bindtap="continueLearning">学习全部级别</view>
+        </block>
+        <view class="btn btn-purple" bindtap="goReview">去复习</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 学习完成 -->
+  <block wx:elif="{{finished}}">
+    <view class="state-container">
+      <text class="state-emoji">✅</text>
+      <text class="state-title">学习完成!</text>
+      <text class="state-desc">本次学习了 {{sessionCount}} 个新词</text>
+      <view class="state-actions">
+        <view class="btn btn-blue" bindtap="continueLearning">继续学习</view>
+        <view class="btn btn-gray" bindtap="goHome">返回首页</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 学习中 -->
+  <block wx:else>
+    <!-- 进度 -->
+    <view class="progress-header">
+      <text class="progress-title">学习新词</text>
+      <text class="progress-count">{{sessionCount + 1}} / {{maxSession}}</text>
+    </view>
+    <view class="progress-track">
+      <view class="progress-fill" style="width: {{((sessionCount + 1) / maxSession) * 100}}%"></view>
+    </view>
+
+    <!-- 词卡 -->
+    <flash-card wx:if="{{currentWord}}" word="{{currentWord}}" bind:grade="onGrade" />
+  </block>
+</view>

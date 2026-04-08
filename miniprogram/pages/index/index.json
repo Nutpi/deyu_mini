@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "navigation-bar": "/components/navigation-bar/navigation-bar",
+    "streak-board": "/components/streak-board/streak-board",
+    "share-card": "/components/share-card/share-card"
+  }
+}
